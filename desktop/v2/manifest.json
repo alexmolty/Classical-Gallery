@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-27T20:01:32Z",
+  "generatedAt": "2026-11-28T18:52:53Z",
   "indexedCount": 18713,
-  "file": "art-index-7f1514f689739e92.json",
-  "sha256": "7f1514f689739e929ee4a722ce5ef36e92a0834dec3892b3d4cec92affea24fd",
-  "bytes": 40577665,
-  "contentSha256": "6dfa01d9c2fddaa68f21975c2f6088d1922f0e851c16a29786b185fd89d9559f",
+  "file": "art-index-9cd7b25e1060b0b4.json",
+  "sha256": "9cd7b25e1060b0b4babe28f555b7f557ed162bb07e569682ce82d9d5a23005de",
+  "bytes": 40577735,
+  "contentSha256": "9e56132ab121b5ca0279318ebafa65ed8123f2fd241b988dbbadc7cb52c79755",
   "coverage": {
     "collectionResult": "INCOMPLETE",
     "enumeratedMetCandidates": 14424,
@@ -16,22 +16,22 @@
     "pendingImageCount": 2,
     "pendingImages": [
       {
-        "id": "met-45663",
+        "id": "met-42560",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       },
       {
-        "id": "met-42560",
+        "id": "met-45663",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       }
     ],
     "brightnessIndexed": 18713,
-    "styleTaggedWorks": 7165,
-    "styleUntaggedWorks": 11550,
+    "styleTaggedWorks": 7166,
+    "styleUntaggedWorks": 11549,
     "byCriterion": {
       "title": 18713,
       "artist": 15012,
       "origin": 17689,
-      "style": 7165,
+      "style": 7166,
       "genre": 8262,
       "period": 18361,
       "subject": 12010,
@@ -77,7 +77,7 @@
         "title": 3388,
         "artist": 1689,
         "origin": 3372,
-        "style": 624,
+        "style": 625,
         "period": 3388,
         "year": 3388,
         "source": 3388,
@@ -203,7 +203,7 @@
         "style": 13
       }
     },
-    "workStylesIndexed": 318,
+    "workStylesIndexed": 319,
     "artistStylesIndexed": 2092,
     "documentedStylesIndexed": 4385,
     "wikiArtWorkStylesIndexed": 254,
@@ -211,12 +211,12 @@
     "styleResolvedArtistIds": 2045,
     "stylePendingArtistProfiles": 0,
     "styleArtistLookupFailures": 0,
-    "styleLabelsPendingReview": 41
+    "styleLabelsPendingReview": 42
   },
   "gzip": {
-    "file": "art-index-4988f3b30aa4a77e.json.gz",
-    "sha256": "4988f3b30aa4a77e4042983168785f956993ccbb5683b9fc010355e3bf8b6c04",
-    "bytes": 17868911,
-    "uncompressedBytes": 40577665
+    "file": "art-index-8afd4b1894b4f9e8.json.gz",
+    "sha256": "8afd4b1894b4f9e83f736aac81cf237232061c40d77bc9fd0554b3a79e255fee",
+    "bytes": 17868926,
+    "uncompressedBytes": 40577735
   }
 }
