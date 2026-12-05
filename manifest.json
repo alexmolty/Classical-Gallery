@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T19:50:29Z",
-  "indexedCount": 11278,
-  "file": "art-index-7185b6b609ea87b1.json",
-  "sha256": "7185b6b609ea87b1197933db290eaf257ba25282dfbfc46d0a1909bdfd284571",
-  "bytes": 30906336,
-  "contentSha256": "fa6ad8a15cb6749f63671e46ec5f3f23de2bdb85b1ffa52103d5c3acf2a76450",
+  "generatedAt": "2026-12-05T19:21:35Z",
+  "indexedCount": 11280,
+  "file": "art-index-b7906584bcc4247b.json",
+  "sha256": "b7906584bcc4247b355eaf1e392b5997d6b7603bcb700160fc1541f5286a6b7a",
+  "bytes": 30911933,
+  "contentSha256": "8a8f49c0f622b2425cffd5ec91ada03bcf136204abfee659fb1ed49c22423688",
   "coverage": {
     "collectionResult": "INCOMPLETE",
-    "enumeratedMetCandidates": 14424,
+    "enumeratedMetCandidates": 14426,
     "metPendingMetadata": 275,
     "clevelandError": "",
-    "imageCandidates": 11280,
-    "indexedImages": 11278,
+    "imageCandidates": 11282,
+    "indexedImages": 11280,
     "pendingImageCount": 2,
     "pendingImages": [
       {
@@ -26,20 +26,20 @@
     ],
     "brightnessIndexed": 0,
     "styleTaggedWorks": 312,
-    "styleUntaggedWorks": 10968,
+    "styleUntaggedWorks": 10970,
     "byCriterion": {
-      "title": 11279,
-      "artist": 7721,
-      "origin": 11047,
+      "title": 11281,
+      "artist": 7722,
+      "origin": 11049,
       "style": 312,
       "genre": 5405,
-      "period": 11280,
+      "period": 11282,
       "subject": 7049,
-      "year": 11280,
-      "source": 11280,
+      "year": 11282,
+      "source": 11282,
       "orientation": 3406,
       "brightness": 0,
-      "visual": 11278
+      "visual": 11280
     },
     "bySource": {
       "chicago": {
@@ -70,15 +70,15 @@
         "style": 282
       },
       "met": {
-        "catalogue": 7875,
-        "title": 7874,
-        "artist": 6015,
-        "origin": 7658,
-        "period": 7875,
+        "catalogue": 7877,
+        "title": 7876,
+        "artist": 6016,
+        "origin": 7660,
+        "period": 7877,
         "subject": 7032,
-        "year": 7875,
-        "source": 7875,
-        "visual": 7873,
+        "year": 7877,
+        "source": 7877,
+        "visual": 7875,
         "genre": 4680,
         "style": 13,
         "orientation": 1
@@ -86,9 +86,9 @@
     }
   },
   "gzip": {
-    "file": "art-index-0c332f0d8532e1c9.json.gz",
-    "sha256": "0c332f0d8532e1c966b8fdbe9083a8b771ea0cb0c7413c442b0986528cb68a2c",
-    "bytes": 6160132,
-    "uncompressedBytes": 30906336
+    "file": "art-index-3e268596b62c665a.json.gz",
+    "sha256": "3e268596b62c665a5be9f18e0bbdc18979b0c4fed0918527a6869b26ee49f5e1",
+    "bytes": 6161336,
+    "uncompressedBytes": 30911933
   }
 }
