@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-12T04:07:59Z",
+  "generatedAt": "2026-12-13T02:43:28Z",
   "indexedCount": 11309,
-  "file": "art-index-710763d280f19003.json",
-  "sha256": "710763d280f19003371a09b3e7bec7391487eff824387f8312d61b0b57647f99",
-  "bytes": 24593813,
-  "contentSha256": "16bebfc4c51d99be04c6b774ec543a5bc56d7d407a023fcd6d25db915ebb07bf",
+  "file": "art-index-e32bfa70872172b6.json",
+  "sha256": "e32bfa70872172b681b520dfdccd2efced663cfe3ba0e9f4cd945bbe606b670f",
+  "bytes": 24593901,
+  "contentSha256": "ab211bb3c42d7d6dce8eff890d802ca3618a23e8cfd97d628a673adfe85a6f33",
   "coverage": {
     "collectionResult": "INCOMPLETE",
-    "enumeratedMetCandidates": 14432,
+    "enumeratedMetCandidates": 14447,
     "metPendingMetadata": 276,
     "clevelandError": "",
     "imageCandidates": 11311,
@@ -16,22 +16,22 @@
     "pendingImageCount": 2,
     "pendingImages": [
       {
-        "id": "met-42560",
+        "id": "met-45663",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       },
       {
-        "id": "met-45663",
+        "id": "met-42560",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       }
     ],
     "brightnessIndexed": 11309,
-    "styleTaggedWorks": 3012,
-    "styleUntaggedWorks": 8299,
+    "styleTaggedWorks": 3013,
+    "styleUntaggedWorks": 8298,
     "byCriterion": {
       "title": 11310,
       "artist": 7750,
       "origin": 11078,
-      "style": 3012,
+      "style": 3013,
       "genre": 5431,
       "period": 11311,
       "subject": 7049,
@@ -62,7 +62,7 @@
         "title": 3388,
         "artist": 1689,
         "origin": 3372,
-        "style": 625,
+        "style": 626,
         "period": 3388,
         "year": 3388,
         "source": 3388,
@@ -103,9 +103,9 @@
     }
   },
   "gzip": {
-    "file": "art-index-0bf2ce5a57a15617.json.gz",
-    "sha256": "0bf2ce5a57a15617f1afc674722889efdadf33e6add471eb1d1af9ccf0b39720",
-    "bytes": 10672974,
-    "uncompressedBytes": 24593813
+    "file": "art-index-92b9c9360483f0ba.json.gz",
+    "sha256": "92b9c9360483f0ba9fb8997ab612ff476c6669b387d4e77581b416ab2523f534",
+    "bytes": 10673032,
+    "uncompressedBytes": 24593901
   }
 }

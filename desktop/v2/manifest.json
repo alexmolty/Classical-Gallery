@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-12T04:07:59Z",
+  "generatedAt": "2026-12-13T02:43:28Z",
   "indexedCount": 18718,
-  "file": "art-index-b8805c5c86e17b64.json",
-  "sha256": "b8805c5c86e17b64c3e6107ab901fed4b68060b15914b3a972418770fca137bc",
-  "bytes": 40588352,
-  "contentSha256": "df8d22a651c3a52e037d98fdf59882ca269a75ad29245f084cca265048ec9506",
+  "file": "art-index-02acb2f7178f89aa.json",
+  "sha256": "02acb2f7178f89aad1222f516d7cf78c4af5fe3ff557d5ab817d63e6f45204f5",
+  "bytes": 40588440,
+  "contentSha256": "5dc066a430b486844232e1b7f8077730fa7f6e92fb21f6305093ea4ab7a77312",
   "coverage": {
     "collectionResult": "INCOMPLETE",
-    "enumeratedMetCandidates": 14432,
+    "enumeratedMetCandidates": 14447,
     "metPendingMetadata": 276,
     "clevelandError": "",
     "imageCandidates": 18720,
@@ -16,22 +16,22 @@
     "pendingImageCount": 2,
     "pendingImages": [
       {
-        "id": "met-42560",
+        "id": "met-45663",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       },
       {
-        "id": "met-45663",
+        "id": "met-42560",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       }
     ],
     "brightnessIndexed": 18718,
-    "styleTaggedWorks": 7166,
-    "styleUntaggedWorks": 11554,
+    "styleTaggedWorks": 7167,
+    "styleUntaggedWorks": 11553,
     "byCriterion": {
       "title": 18718,
       "artist": 15015,
       "origin": 17694,
-      "style": 7166,
+      "style": 7167,
       "genre": 8265,
       "period": 18366,
       "subject": 12010,
@@ -77,7 +77,7 @@
         "title": 3388,
         "artist": 1689,
         "origin": 3372,
-        "style": 625,
+        "style": 626,
         "period": 3388,
         "year": 3388,
         "source": 3388,
@@ -203,20 +203,20 @@
         "style": 13
       }
     },
-    "workStylesIndexed": 319,
-    "artistStylesIndexed": 2092,
+    "workStylesIndexed": 322,
+    "artistStylesIndexed": 2090,
     "documentedStylesIndexed": 4385,
     "wikiArtWorkStylesIndexed": 254,
     "wikiArtArtistStylesIndexed": 116,
     "styleResolvedArtistIds": 2045,
     "stylePendingArtistProfiles": 0,
     "styleArtistLookupFailures": 0,
-    "styleLabelsPendingReview": 42
+    "styleLabelsPendingReview": 43
   },
   "gzip": {
-    "file": "art-index-26e5ae1c52f3cd76.json.gz",
-    "sha256": "26e5ae1c52f3cd761ce1949f3d0d2468983bc4dacc88b923c64fe7ca5d975b26",
-    "bytes": 17873933,
-    "uncompressedBytes": 40588352
+    "file": "art-index-998b449c76a45009.json.gz",
+    "sha256": "998b449c76a45009e4aa5843c520289adc250abf869116069034ec215607d896",
+    "bytes": 17873985,
+    "uncompressedBytes": 40588440
   }
 }
