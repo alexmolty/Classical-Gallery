@@ -1,45 +1,45 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-23T17:58:43Z",
-  "indexedCount": 18720,
-  "file": "art-index-f57f34f8763c757a.json",
-  "sha256": "f57f34f8763c757a443230e7c39be0fbb8045285b024c536befd72f9df5dab5c",
-  "bytes": 40592802,
-  "contentSha256": "cc53c92699b2f827cc18f198f3a0ff4552b9a3f6cd3e8fe3f553a5d41ece7925",
+  "generatedAt": "2026-12-24T17:52:36Z",
+  "indexedCount": 18721,
+  "file": "art-index-90eaa886d0aa301a.json",
+  "sha256": "90eaa886d0aa301a053c346058347586b386920a076ddc1beb29ca229bfd54e4",
+  "bytes": 40595034,
+  "contentSha256": "4be2f52233512f005e6530d5b8a6c0cd093a8b33f9ec3a9efa849c168356eaca",
   "coverage": {
     "collectionResult": "INCOMPLETE",
-    "enumeratedMetCandidates": 14470,
+    "enumeratedMetCandidates": 14471,
     "metPendingMetadata": 276,
-    "clevelandError": "",
-    "imageCandidates": 18722,
-    "indexedImages": 18720,
+    "clevelandError": "The read operation timed out",
+    "imageCandidates": 18723,
+    "indexedImages": 18721,
     "pendingImageCount": 2,
     "pendingImages": [
       {
-        "id": "met-45663",
+        "id": "met-42560",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       },
       {
-        "id": "met-42560",
+        "id": "met-45663",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       }
     ],
-    "brightnessIndexed": 18720,
-    "styleTaggedWorks": 7167,
+    "brightnessIndexed": 18721,
+    "styleTaggedWorks": 7168,
     "styleUntaggedWorks": 11555,
     "byCriterion": {
-      "title": 18720,
-      "artist": 15016,
-      "origin": 17696,
-      "style": 7167,
+      "title": 18721,
+      "artist": 15017,
+      "origin": 17697,
+      "style": 7168,
       "genre": 8265,
-      "period": 18368,
+      "period": 18369,
       "subject": 12011,
-      "year": 18368,
-      "source": 18722,
+      "year": 18369,
+      "source": 18723,
       "orientation": 10841,
-      "brightness": 18720,
-      "visual": 18720
+      "brightness": 18721,
+      "visual": 18721
     },
     "bySource": {
       "ateneum": {
@@ -116,17 +116,17 @@
         "visual": 26
       },
       "met": {
-        "catalogue": 7882,
-        "title": 7881,
-        "artist": 6019,
-        "origin": 7665,
-        "period": 7882,
+        "catalogue": 7883,
+        "title": 7882,
+        "artist": 6020,
+        "origin": 7666,
+        "period": 7883,
         "subject": 7033,
-        "year": 7882,
-        "source": 7882,
-        "brightness": 7880,
-        "visual": 7880,
-        "style": 2345,
+        "year": 7883,
+        "source": 7883,
+        "brightness": 7881,
+        "visual": 7881,
+        "style": 2346,
         "genre": 4683,
         "orientation": 1
       },
@@ -204,7 +204,7 @@
       }
     },
     "workStylesIndexed": 322,
-    "artistStylesIndexed": 2090,
+    "artistStylesIndexed": 2091,
     "documentedStylesIndexed": 4385,
     "wikiArtWorkStylesIndexed": 254,
     "wikiArtArtistStylesIndexed": 116,
@@ -214,9 +214,9 @@
     "styleLabelsPendingReview": 43
   },
   "gzip": {
-    "file": "art-index-fe171d55482df0d0.json.gz",
-    "sha256": "fe171d55482df0d04e95a1eb4ad16796161ce619ecea89da934edaaa3dd42681",
-    "bytes": 17875427,
-    "uncompressedBytes": 40592802
+    "file": "art-index-0a541e8ba8e8291a.json.gz",
+    "sha256": "0a541e8ba8e8291a703b38aeb5f3e506aef4a2ac5a9ee4784419de54dc34392f",
+    "bytes": 17876965,
+    "uncompressedBytes": 40595034
   }
 }

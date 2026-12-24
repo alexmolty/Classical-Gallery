@@ -1,45 +1,45 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-23T17:58:43Z",
-  "indexedCount": 11311,
-  "file": "art-index-e50d2cdef941707c.json",
-  "sha256": "e50d2cdef941707cb08e6973157c3894439e15cf75eb7543be0ce8d29653803f",
-  "bytes": 24598263,
-  "contentSha256": "ca4b5dac87bc4dcbd71c31f45fdf5b26d19a25ff80b659e7c5bfc437efbc649a",
+  "generatedAt": "2026-12-24T17:52:36Z",
+  "indexedCount": 11312,
+  "file": "art-index-46d80386c4025ff0.json",
+  "sha256": "46d80386c4025ff02847bb7f20185faf34cbc6630117732e362088f5e3772347",
+  "bytes": 24600495,
+  "contentSha256": "67f212573f851d9dc5fe91ff0c6fb2841fed053fbcd4595dea725e99d3a70815",
   "coverage": {
     "collectionResult": "INCOMPLETE",
-    "enumeratedMetCandidates": 14470,
+    "enumeratedMetCandidates": 14471,
     "metPendingMetadata": 276,
-    "clevelandError": "",
-    "imageCandidates": 11313,
-    "indexedImages": 11311,
+    "clevelandError": "The read operation timed out",
+    "imageCandidates": 11314,
+    "indexedImages": 11312,
     "pendingImageCount": 2,
     "pendingImages": [
       {
-        "id": "met-45663",
+        "id": "met-42560",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       },
       {
-        "id": "met-42560",
+        "id": "met-45663",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       }
     ],
-    "brightnessIndexed": 11311,
-    "styleTaggedWorks": 3013,
+    "brightnessIndexed": 11312,
+    "styleTaggedWorks": 3014,
     "styleUntaggedWorks": 8300,
     "byCriterion": {
-      "title": 11312,
-      "artist": 7751,
-      "origin": 11080,
-      "style": 3013,
+      "title": 11313,
+      "artist": 7752,
+      "origin": 11081,
+      "style": 3014,
       "genre": 5431,
-      "period": 11313,
+      "period": 11314,
       "subject": 7050,
-      "year": 11313,
-      "source": 11313,
+      "year": 11314,
+      "source": 11314,
       "orientation": 3432,
-      "brightness": 11311,
-      "visual": 11311
+      "brightness": 11312,
+      "visual": 11312
     },
     "bySource": {
       "chicago": {
@@ -86,26 +86,26 @@
         "visual": 26
       },
       "met": {
-        "catalogue": 7882,
-        "title": 7881,
-        "artist": 6019,
-        "origin": 7665,
-        "period": 7882,
+        "catalogue": 7883,
+        "title": 7882,
+        "artist": 6020,
+        "origin": 7666,
+        "period": 7883,
         "subject": 7033,
-        "year": 7882,
-        "source": 7882,
-        "brightness": 7880,
-        "visual": 7880,
-        "style": 2345,
+        "year": 7883,
+        "source": 7883,
+        "brightness": 7881,
+        "visual": 7881,
+        "style": 2346,
         "genre": 4683,
         "orientation": 1
       }
     }
   },
   "gzip": {
-    "file": "art-index-a46ae978140df179.json.gz",
-    "sha256": "a46ae978140df17942cd197bc6869d83ef42c91cb51cbcfa6310c2c3f8d091f4",
-    "bytes": 10674777,
-    "uncompressedBytes": 24598263
+    "file": "art-index-a176b60494c25069.json.gz",
+    "sha256": "a176b60494c250692cf782199b0b72bc7e7417c3725e5b2d34379159907329a2",
+    "bytes": 10675843,
+    "uncompressedBytes": 24600495
   }
 }
