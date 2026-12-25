@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-24T17:52:36Z",
+  "generatedAt": "2026-12-25T17:46:51Z",
   "indexedCount": 11312,
-  "file": "art-index-46d80386c4025ff0.json",
-  "sha256": "46d80386c4025ff02847bb7f20185faf34cbc6630117732e362088f5e3772347",
-  "bytes": 24600495,
-  "contentSha256": "67f212573f851d9dc5fe91ff0c6fb2841fed053fbcd4595dea725e99d3a70815",
+  "file": "art-index-6f63425e09fc8c8a.json",
+  "sha256": "6f63425e09fc8c8afc1f5556dd4eff761b9a7b518a1398237eaaf8f9d41ca95e",
+  "bytes": 24600467,
+  "contentSha256": "8e5171394b658cd939437970d5ee32605b11edd535bc7b97278806e429ba3f21",
   "coverage": {
     "collectionResult": "INCOMPLETE",
     "enumeratedMetCandidates": 14471,
     "metPendingMetadata": 276,
-    "clevelandError": "The read operation timed out",
+    "clevelandError": "",
     "imageCandidates": 11314,
     "indexedImages": 11312,
     "pendingImageCount": 2,
@@ -103,9 +103,9 @@
     }
   },
   "gzip": {
-    "file": "art-index-a176b60494c25069.json.gz",
-    "sha256": "a176b60494c250692cf782199b0b72bc7e7417c3725e5b2d34379159907329a2",
-    "bytes": 10675843,
-    "uncompressedBytes": 24600495
+    "file": "art-index-8e496bb4b0e72067.json.gz",
+    "sha256": "8e496bb4b0e720673d935a64c6d404b35f9d21f04e3d03c5c834296a00092d0c",
+    "bytes": 10675834,
+    "uncompressedBytes": 24600467
   }
 }
