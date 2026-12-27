@@ -1,26 +1,26 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-26T17:04:41Z",
+  "generatedAt": "2026-12-27T17:28:58Z",
   "indexedCount": 18721,
-  "file": "art-index-0ad953913d9bd279.json",
-  "sha256": "0ad953913d9bd2795de19eb923a5bbc17cb685840a20a508a96ecb51691d6771",
-  "bytes": 40595034,
-  "contentSha256": "fcfb5522a14138ee4f85da8c1ceb13dd2e97eac189b89a003d070f2dcd628981",
+  "file": "art-index-066664a2bec18b40.json",
+  "sha256": "066664a2bec18b402c433bdca2fece54dba6c1ffe0f6d0836523927d084d48d2",
+  "bytes": 40595010,
+  "contentSha256": "af7d5423795c22a24cf06f50d917b74ea41c6d64d8a9ae4e21f835603f58418c",
   "coverage": {
     "collectionResult": "INCOMPLETE",
     "enumeratedMetCandidates": 14471,
     "metPendingMetadata": 276,
-    "clevelandError": "The read operation timed out",
+    "clevelandError": "",
     "imageCandidates": 18723,
     "indexedImages": 18721,
     "pendingImageCount": 2,
     "pendingImages": [
       {
-        "id": "met-45663",
+        "id": "met-42560",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       },
       {
-        "id": "met-42560",
+        "id": "met-45663",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       }
     ],
@@ -203,8 +203,8 @@
         "style": 13
       }
     },
-    "workStylesIndexed": 322,
-    "artistStylesIndexed": 2091,
+    "workStylesIndexed": 323,
+    "artistStylesIndexed": 2090,
     "documentedStylesIndexed": 4385,
     "wikiArtWorkStylesIndexed": 254,
     "wikiArtArtistStylesIndexed": 116,
@@ -214,9 +214,9 @@
     "styleLabelsPendingReview": 43
   },
   "gzip": {
-    "file": "art-index-f7d9f1720f5f88ca.json.gz",
-    "sha256": "f7d9f1720f5f88ca0b0c36957f049b9bdecace4510cfe827fba0ea8c0b1a0935",
-    "bytes": 17876971,
-    "uncompressedBytes": 40595034
+    "file": "art-index-bb61dd339112a32b.json.gz",
+    "sha256": "bb61dd339112a32be5a7599c5a7a28d9ecede3d5803506d2727f8730c15b2a5b",
+    "bytes": 17876922,
+    "uncompressedBytes": 40595010
   }
 }
