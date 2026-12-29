@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T21:33:39Z",
+  "generatedAt": "2026-12-29T18:43:48Z",
   "indexedCount": 11286,
-  "file": "art-index-f233d733e7ae3f75.json",
-  "sha256": "f233d733e7ae3f7551bf817b8694acea55fe7527d31ce3cd74cb97da18ddac4f",
-  "bytes": 30928511,
-  "contentSha256": "143c7255366a05713c855bc279dd147d25a9a2161109c829c0dd29c5de395d9b",
+  "file": "art-index-cb81c83c8e9385bb.json",
+  "sha256": "cb81c83c8e9385bb1c2988b5b3b3ac4312f51ec9a6772c31ff02ab60fcdeb5ad",
+  "bytes": 30928577,
+  "contentSha256": "b0ee1c68e7e5607323795f9ddbc2c60fc5abfce11d1307a6a4063940a91b1788",
   "coverage": {
     "collectionResult": "INCOMPLETE",
     "enumeratedMetCandidates": 14471,
@@ -16,11 +16,11 @@
     "pendingImageCount": 2,
     "pendingImages": [
       {
-        "id": "met-45663",
+        "id": "met-42560",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       },
       {
-        "id": "met-42560",
+        "id": "met-45663",
         "error": "HTTP Error 404: Not Found; HTTP Error 404: Not Found"
       }
     ],
@@ -86,9 +86,9 @@
     }
   },
   "gzip": {
-    "file": "art-index-5dd0736207f37937.json.gz",
-    "sha256": "5dd0736207f37937c9f7ee18006618ecbfe5c30d54b3df35bb5a31074dfb3194",
-    "bytes": 6165994,
-    "uncompressedBytes": 30928511
+    "file": "art-index-63c7876b2c2226ce.json.gz",
+    "sha256": "63c7876b2c2226cec9e24389ccd38d6e7bcbc6cb0ae9a5c77695be646aa77526",
+    "bytes": 6165932,
+    "uncompressedBytes": 30928577
   }
 }
