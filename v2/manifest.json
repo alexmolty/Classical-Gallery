@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2027-01-01T18:56:49Z",
+  "generatedAt": "2027-01-02T17:29:03Z",
   "indexedCount": 11313,
-  "file": "art-index-289187ae22a6c2ee.json",
-  "sha256": "289187ae22a6c2ee1b3a2611784168be1f9578c2fd451fd406adfb03c5618471",
+  "file": "art-index-a3a9a8f0f916d6df.json",
+  "sha256": "a3a9a8f0f916d6df4ffaaa003e896c681be6c79115bc2754d3ac97e5c7f853d3",
   "bytes": 24602012,
-  "contentSha256": "b0c7ec38be367b5ab29bb760dd1f3e4de7ea867247b1eb34518ffc57bc4bd7f3",
+  "contentSha256": "196df85f170c99fb94c83968b2a5e1b98a4201735b81878aaa5addbf7d42ac52",
   "coverage": {
     "collectionResult": "INCOMPLETE",
     "enumeratedMetCandidates": 14473,
@@ -103,9 +103,9 @@
     }
   },
   "gzip": {
-    "file": "art-index-9f77b5334a65ac80.json.gz",
-    "sha256": "9f77b5334a65ac80d217b42ffb852d24568987260561bc94c4e7adecc1d8b420",
-    "bytes": 10677041,
+    "file": "art-index-4d7b204e9a8a3876.json.gz",
+    "sha256": "4d7b204e9a8a38762091372e53f6d22941704ca9f9b20bc750e778f82863ee7b",
+    "bytes": 10677056,
     "uncompressedBytes": 24602012
   }
 }
