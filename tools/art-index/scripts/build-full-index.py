@@ -41,6 +41,9 @@ def cached_brightness(target, meta):
   if value is not None:meta['toneBrightness']=value
  except (OSError,ValueError):pass
 
+retry_file=HERE/'preview-retry.json'
+pending=json.loads(retry_file.read_text()) if retry_file.exists() else {}
+next_pending={}
 def preview(art):
  target=PREVIEWS/(art['id']+'.png');meta_path=target.with_suffix('.json')
  source_key=hashlib.sha256((art['previewUrl']+'|'+art['imageUrl']+'|'+str(art['metadata'].get('metadataUpdatedAt',''))).encode()).hexdigest()
@@ -63,6 +66,9 @@ def preview(art):
    previous['sourceKey']=source_key
    cached_brightness(target,previous)
    meta_path.write_text(json.dumps(previous),encoding='utf8');return art,previous
+ retry=pending.get(art['id'])
+ if retry and retry['source']==source_key and retry['after']>time.time():
+  return art,{'error':retry['error'],'retry':retry,'deferred':True}
  errors=[]
  for source in dict.fromkeys([art.get('localPath') or art['previewUrl'],art['imageUrl']]):
   try:
@@ -91,7 +97,10 @@ def preview(art):
  if cached_meta is not None:
   cached_meta['brightnessRetryAt']=int(time.time())+3*86400
   return art,cached_meta
- return art,{'error':'; '.join(errors)}
+ message='; '.join(errors)
+ if errors and all(e.startswith(('HTTP Error 404:', 'HTTP Error 410:')) for e in errors):
+  return art,{'error':message,'retry':{'source':source_key,'after':time.time()+28*86400,'error':message}}
+ return art,{'error':message}
 
 options=ort.SessionOptions();options.intra_op_num_threads=2;options.inter_op_num_threads=1
 dino=ort.InferenceSession(str(HERE/'model.onnx'),sess_options=options,providers=['CPUExecutionProvider'])
@@ -106,7 +115,8 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
  futures=[executor.submit(preview,art) for art in catalog]
  for n,future in enumerate(concurrent.futures.as_completed(futures)):
   art,meta=future.result()
-  if 'error' in meta:failed.append({'id':art['id'],'error':meta['error']})
+  if 'retry' in meta:next_pending[art['id']]=meta['retry']
+  if 'error' in meta:failed.append({'id':art['id'],'error':meta['error'],'deferred':meta.get('deferred',False)})
   else:
    feature_path=FEATURES/(art['id']+'.npz');cv=dv=None
    if feature_path.exists():
@@ -127,6 +137,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
    np.savez_compressed(feature_path,clip=cv,dino=dv,signature=signature,previewSha256=meta['previewSha256'],sourceKey=meta['sourceKey'],**brightness_cache)
    indexed.append({**art,'metadata':{**art['metadata'],**brightness}});clip_vectors.append(cv);dino_vectors.append(dv)
   if (n+1)%100==0:print(json.dumps({'stage':'full image inference','processed':n+1,'total':len(catalog),'indexed':len(indexed),'failed':len(failed)}),flush=True)
+if os.environ.get('ART_INDEX_OFFLINE')!='1':retry_file.write_text(json.dumps(next_pending),encoding='utf8')
 order=np.argsort([a['id'] for a in indexed]);indexed=[indexed[i] for i in order]
 cv=np.stack(clip_vectors)[order];dv=np.stack(dino_vectors)[order]
 np.save(HERE/'full-clip-vectors.npy',cv);np.save(HERE/'full-dino-vectors.npy',dv)

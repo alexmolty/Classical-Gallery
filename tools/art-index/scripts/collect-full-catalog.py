@@ -18,7 +18,7 @@ def get(url):
    request=urllib.request.Request(url,headers={'User-Agent':'ClassicalGallery-VisualIndex/2.0 (museum Open Access catalogue indexing)'})
    with urllib.request.urlopen(request,timeout=35) as response:return json.load(response)
   except Exception as error:
-   if isinstance(error,urllib.error.HTTPError) and error.code in (403,429):raise
+   if isinstance(error,urllib.error.HTTPError) and error.code in (403,404,410,429):raise
    if attempt==2:raise
    time.sleep(2*(attempt+1))
 fields='id,title,creators,creation_date,creation_date_earliest,creation_date_latest,culture,technique,department,collection,type,share_license_status,images,url,updated_at,is_highlight'
@@ -56,16 +56,29 @@ met_blocked=threading.Event()
 metadata_deadline=min(time.time()+max(0,float(os.environ.get('ART_INDEX_METADATA_BUDGET_SECONDS','3600'))),
                       float(os.environ.get('ART_INDEX_RUN_DEADLINE','inf')))
 stamp=HERE/'met-last-success.txt'
+started=time.strftime('%Y-%m-%d',time.gmtime())
+refresh_ok=True
+retry_file=HERE/'met-retry.json'
+pending=json.loads(retry_file.read_text()) if retry_file.exists() else {}
+# Migrate the last incomplete scan. Spread its retries over four weekly runs.
+if not retry_file.exists() and REPORT.exists():
+ for failure in json.loads(REPORT.read_text()).get('metFailures',[]):
+  key=str(failure['id'])
+  if not (RAW/('met-'+key+'.json')).exists():
+   pending[key]={'count':1,'after':time.time()+int(key)%4*6*86400}
 refresh_ids=set()
 if stamp.exists():
  try:
   updated=get(MET+'v1/objects?'+urllib.parse.urlencode({'metadataDate':stamp.read_text().strip()}))
   refresh_ids=set(updated.get('objectIDs') or []) & all_ids
- except urllib.error.HTTPError as error:
-  if error.code in (403,429):met_blocked.set()
+ except Exception as error:
+  refresh_ok=False
+  if isinstance(error,urllib.error.HTTPError) and error.code in (403,429):met_blocked.set()
 def object_record(id):
  target=RAW/('met-'+str(id)+'.json')
- if target.exists() and id not in refresh_ids:return id,None
+ retry=pending.get(str(id))
+ if retry and retry['after']>time.time():return id,'Retry scheduled'
+ if not retry and target.exists() and id not in refresh_ids:return id,None
  if met_blocked.is_set():return id,'Met API blocked; deferred until a later build'
  if time.time()>=metadata_deadline:return id,'Metadata time budget reached; deferred until a later build'
  try:
@@ -73,6 +86,7 @@ def object_record(id):
   target.write_text(json.dumps(record),encoding='utf8');return id,None
  except Exception as error:
   if isinstance(error,urllib.error.HTTPError) and error.code in (403,429):met_blocked.set()
+  if met_blocked.is_set():return id,'Met API blocked; deferred until a later build'
   return id,str(error)
 with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
  futures=[executor.submit(object_record,id) for id in sorted(all_ids)]
@@ -81,8 +95,19 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
   completed+=1
   if error:failures.append({'id':id,'error':error})
   if completed%250==0:print(json.dumps({'stage':'Met object metadata','done':completed,'total':len(all_ids),'failed':len(failures)}),flush=True)
-report={'result':'PASS' if not failures and not cleveland_error else 'INCOMPLETE','clevelandRecords':len(cma),
+next_pending={}
+for failure in failures:
+ key=str(failure['id']);message=failure['error']
+ old=pending.get(key,{'count':0,'after':0})
+ if message=='Retry scheduled' or 'deferred until a later build' in message:
+  next_pending[key]=old
+ else:
+  count=old['count']+1
+  days=28 if message.startswith(('HTTP Error 404:', 'HTTP Error 410:')) else min(56,6*2**min(count-1,4))
+  next_pending[key]={'count':count,'after':time.time()+days*86400}
+retry_file.write_text(json.dumps(next_pending,sort_keys=True),encoding='utf8')
+report={'metRefreshOK':refresh_ok,'result':'PASS' if refresh_ok and not failures and not cleveland_error else 'INCOMPLETE','clevelandRecords':len(cma),
  'clevelandError':cleveland_error,'metEnumeratedIDs':len(all_ids),'metFailures':failures,'metDepartments':searches}
-if not failures:stamp.write_text(time.strftime('%Y-%m-%d',time.gmtime()),encoding='utf8')
+if refresh_ok:stamp.write_text(started,encoding='utf8')
 REPORT.write_text(json.dumps(report,indent=2),encoding='utf8');print(json.dumps({k:v for k,v in report.items() if k!='metFailures'}|{'metFailureCount':len(failures),'metBlocked':met_blocked.is_set()}),flush=True)
 

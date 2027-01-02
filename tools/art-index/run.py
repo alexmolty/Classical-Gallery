@@ -17,6 +17,17 @@ if previous_manifest.exists():
  previous_bytes=(args.publish_dir/previous['file']).read_bytes()
  if hashlib.sha256(previous_bytes).hexdigest()!=previous['sha256']:raise RuntimeError('Previous index integrity mismatch')
  previous_data=json.loads(previous_bytes)
+ # Compact snapshot for comparing published IDs with the pinned Windows package.
+ import base64,zlib
+ for folder in (args.publish_dir,args.publish_dir/'v2'):
+  manifest=folder/'manifest.json'
+  if not manifest.exists():continue
+  info=json.loads(manifest.read_text())
+  if not __import__('re').fullmatch(r'art-index-[a-f0-9]{16}\.json',info['file']):continue
+  ids=sorted(str(a['id']) for a in json.loads((folder/info['file']).read_bytes())['records'])
+  packed=base64.b64encode(zlib.compress(json.dumps(ids).encode())).decode()
+  for offset in range(0,len(packed),2048):
+   print('INDEX_IDS',info['file'],offset,packed[offset:offset+2048],flush=True)
  (WORK/'gallery-records.json').write_text(json.dumps(previous_data['records']),encoding='utf8')
  (WORK/'catalog.json').write_text(json.dumps([{'id':str(a['id']),'previewUrl':a.get('indexPreviewUrl') or a['imageUrl'],'imageUrl':a['imageUrl']} for a in previous_data['records']]),encoding='utf8')
 if not (WORK/'build-report.json').exists():(WORK/'build-report.json').write_text('{"provenance":[]}',encoding='utf8')
@@ -67,8 +78,9 @@ if not args.offline and not args.skip_collection:
   print('Museum collection incomplete; preserving cached metadata and reporting coverage.',flush=True)
 run('normalize-full-catalog.cjs');run('build-full-index.py')
 first=json.loads((WORK/'full-index-report.json').read_text(encoding='utf8'))
-if first['failed'] and not args.offline and time.time()<float(os.environ['ART_INDEX_RUN_DEADLINE']):
- run('resolve-missing-previews.py');run('build-full-index.py')
+if any(not item.get('deferred') for item in first['failed']) and not args.offline and time.time()<float(os.environ['ART_INDEX_RUN_DEADLINE']):
+ run('resolve-missing-previews.py')
+ if (WORK/'previews-changed').exists():run('build-full-index.py')
 payload=json.loads((WORK/'full-index.json').read_text(encoding='utf8'))
 for id in probe_ids:
  row=next(i for i,a in enumerate(bootstrap['entries']) if a['id']==id)
